@@ -48,6 +48,17 @@ p {
   color: orange;
 }
 
+#otherWebProfiles {
+  margin-top: 100px;
+  text-align: center;
+  font-size: 16px;
+}
+
+#otherWebProfiles a {
+  color: yellow;
+  background-color: #333333;
+}
+
 #intro {
   display: flex;
   flex-direction: column;
