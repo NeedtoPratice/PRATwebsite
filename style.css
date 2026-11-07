@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Sarasa";
+  src: url("assets/fonts/sarasa_fixed_sc_regular_nerd_font.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  background-color: #1a1a1a;
+  font-family: "Sarasa", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: bold;
+}
+h1 {
+  text-align: center;
+  font-size: 64px;
+  color: purple;
+}
+p {
+  text-align: center;
+  font-size: 32px;
+  color: orange;
+}
