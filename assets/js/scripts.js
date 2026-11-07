@@ -9,7 +9,7 @@ function setIntroState(active) {
   if (active) {
     welcome.textContent = "Well, COME";
     welcome.style.color = "red";
-    to.textContent = "TO THE WEBSITE TO ";
+    to.textContent = "TO THE WEBSITE OF ";
   }
   else {
     welcome.textContent = "WeLc0mE";
