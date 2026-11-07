@@ -5,6 +5,25 @@
   font-style: normal;
   font-display: swap;
 }
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.5;
+  }
+}
+
 body {
   background-color: #1a1a1a;
   font-family: "Sarasa", sans-serif;
@@ -14,14 +33,45 @@ body {
   flex-direction: column;
   justify-content: center;
   font-weight: bold;
+  align-items: center;
 }
+
 h1 {
   text-align: center;
   font-size: 64px;
   color: purple;
 }
+
 p {
   text-align: center;
   font-size: 32px;
   color: orange;
+}
+
+#intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#welcome, #to {
+  scale: 1;
+  transition: scale 0.3s ease-in-out;
+}
+
+#to {
+  display: inline-block;
+  transform-origin: right center;
+  margin-right: 0.25em;
+}
+
+#intro:hover #welcome,
+#intro:hover #to {
+  scale: 1.2;
+}
+
+#question {
+  display: inline-block;
+  animation: spin 1.5s ease-in-out infinite;
+  cursor: pointer;
 }
