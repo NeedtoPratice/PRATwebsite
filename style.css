@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Sarasa";
-  src: url("assets/fonts/sarasa_fixed_sc_regular_nerd_font.ttf") format("truetype");
+  src: url("assets/fonts/sarasa-latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
