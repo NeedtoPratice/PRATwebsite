@@ -2,6 +2,8 @@ const welcome = document.getElementById("welcome");
 const to = document.getElementById("to");
 const intro = document.getElementById("intro");
 const question = document.getElementById("question");
+const otherWebProfiles = document.getElementById("otherWebProfiles");
+let questionClicks = 0;
 
 function setIntroState(active) {
   if (active) {
@@ -25,8 +27,15 @@ intro.addEventListener("mouseleave", function(){
   });
 
 question.addEventListener("click", function(){
-  question.textContent = "NeedtoPratice";
-  question.style.color = "green"
-  question.style.animation= 
+  questionClicks += 1;
+
+  if (questionClicks === 1) {
+    question.textContent = "NeedtoPratice";
+    question.style.color = "green"
+    question.style.animation= 
     "spin 5.0s linear infinite, pulse 1.5s ease-in-out infinite";
-});
+  }
+  else if (questionClicks === 2) {
+    otherWebProfiles.hidden =false;
+  }
+ });
