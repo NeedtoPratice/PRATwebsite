@@ -7,7 +7,7 @@ let questionClicks = 0;
 
 function setIntroState(isHover) {
   if (isHover) {
-    welcome.textContent = "Well, COME";
+    welcome.textContent = "Well, KOME";
     to.textContent = "TO THE WEBSITE OF ";
 
     switchColor(welcome, randomColor());
