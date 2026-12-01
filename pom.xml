@@ -50,7 +50,7 @@
 					<targetDirectory>
 						${project.build.directory}/website/assets/js</targetDirectory>
 					<targetFileName>scripts.js</targetFileName>
-					<sourceMapsGenerated>true</sourceMapsGenerated>
+					<sourceMapsGenerated>false</sourceMapsGenerated>
 				</configuration>
 			</plugin>
 			<plugin>
