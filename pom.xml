@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>space.needtopratice</groupId>
+	<artifactId>pratwebsite</artifactId>
+	<version>0.1.0</version>
+
+	<properties>
+		<maven.compiler.release>25</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<teavm.version>0.16.0</teavm.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.teavm</groupId>
+			<artifactId>teavm-classlib</artifactId>
+			<version>${teavm.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.teavm</groupId>
+			<artifactId>teavm-jso-apis</artifactId>
+			<version>${teavm.version}</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.teavm</groupId>
+				<artifactId>teavm-maven-plugin</artifactId>
+				<version>${teavm.version}</version>
+
+				<executions>
+					<execution>
+						<phase>process-classes</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+					</execution>
+				</executions>
+
+				<configuration>
+					<mainClass>space.needtopratice.Main</mainClass>
+					<targetType>JAVASCRIPT</targetType>
+					<targetDirectory>
+						${project.build.directory}/website/assets/js</targetDirectory>
+					<targetFileName>scripts.js</targetFileName>
+					<sourceMapsGenerated>true</sourceMapsGenerated>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
