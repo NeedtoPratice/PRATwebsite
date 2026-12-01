@@ -1,0 +1,15 @@
+Font: Sarasa Fixed SC Nerd Font Regular
+Version: 1.0.40-0
+
+Upstream:
+https://github.com/be5invis/Sarasa-Gothic
+https://github.com/jonz94/Sarasa-Gothic-Nerd-Fonts
+https://github.com/ryanoasis/nerd-fonts
+
+Modifications:
+Subsetted for Latin characters.
+Converted to WOFF2 for web use.
+
+License:
+SIL Open Font License 1.1.
+See OFL.txt and NERD-FONTS-LICENSE.txt.
