@@ -37,6 +37,7 @@
 
 				<executions>
 					<execution>
+						<?m2e ignore?>
 						<phase>process-classes</phase>
 						<goals>
 							<goal>compile</goal>
