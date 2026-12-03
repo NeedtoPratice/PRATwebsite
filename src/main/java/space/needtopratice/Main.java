@@ -2,6 +2,7 @@ package space.needtopratice;
 
 import org.teavm.jso.dom.html.HTMLDocument;
 import org.teavm.jso.dom.html.HTMLElement;
+import space.needtopratice.words.*;
 
 public class Main {
 	public static void main(String[] args) {
@@ -9,9 +10,7 @@ public class Main {
 		HTMLElement loading = document.getElementById("loading");
 		loading.delete();
 
-		HTMLElement attempt = document.createElement("attempt");
-		attempt.setTextContent("WOW U DISPLAYED AN ELEMENT WITH JAVA!!!");
-		attempt.getStyle().setProperty("color", "white");
-		document.getBody().appendChild(attempt);
+		NormalWord welcome = new NormalWord("Welcome", 64);
+		welcome.showWord();
 	}
 }
