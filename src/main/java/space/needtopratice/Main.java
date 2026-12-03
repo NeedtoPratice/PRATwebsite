@@ -8,5 +8,10 @@ public class Main {
 		HTMLDocument document = HTMLDocument.current();
 		HTMLElement loading = document.getElementById("loading");
 		loading.delete();
+
+		HTMLElement attempt = document.createElement("attempt");
+		attempt.setTextContent("WOW U DISPLAYED AN ELEMENT WITH JAVA!!!");
+		attempt.getStyle().setProperty("color", "white");
+		document.getBody().appendChild(attempt);
 	}
 }
