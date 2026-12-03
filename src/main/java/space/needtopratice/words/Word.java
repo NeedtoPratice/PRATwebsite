@@ -7,7 +7,7 @@ abstract public class Word {
 	private String text;
 	private int fontSize;
 
-	private String color = "hsl(" + (int) (Math.random() * 360) + ", 75%, 65%";
+	private String color = "hsl(" + (int) (Math.random() * 360) + ", 75%, 65%)";
 	private static final HTMLDocument document = HTMLDocument.current();
 	private final HTMLElement element = document.createElement("span");
 
@@ -33,7 +33,7 @@ abstract public class Word {
 		element.setTextContent(this.text);
 	}
 
-	public void setfFontSize(int fontSize) {
+	public void setFontSize(int fontSize) {
 		this.fontSize = fontSize;
 		element.getStyle().setProperty("font-size", this.fontSize + "px");
 	}
