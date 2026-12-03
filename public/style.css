@@ -1,0 +1,15 @@
+body {
+	background-color: #1a1a1a;
+	font-family: "Sarasa", sans-serif;
+	margin: 0;
+	min-height: 100vh;
+	font-weight: bold;
+}
+
+noscript {
+	color: white;
+}
+
+p {
+	color: white;
+}
