@@ -13,3 +13,18 @@ noscript {
 p {
 	color: white;
 }
+
+#centerContainer {
+	position: fixed;
+	left: 50%;
+	top: 50%;
+	width: 0;
+	height: 0;
+}
+
+#centerContainer>* {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform: translate(-50%, -50%);
+}

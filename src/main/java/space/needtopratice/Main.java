@@ -10,7 +10,12 @@ public class Main {
 		HTMLElement loading = document.getElementById("loading");
 		loading.delete();
 
-		NormalWord welcome = new NormalWord("Welcome", 64);
-		welcome.showWord();
+		HTMLElement centerContainer = document.createElement("div");
+		HTMLElement body = document.getBody();
+		body.appendChild(centerContainer);
+		centerContainer.setId("centerContainer");
+
+		NormalWord welcome = new NormalWord("Welcome", 128);
+		welcome.showWord(centerContainer);
 	}
 }

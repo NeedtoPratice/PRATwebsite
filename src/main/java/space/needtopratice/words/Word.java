@@ -43,7 +43,7 @@ abstract public class Word {
 		element.getStyle().setProperty("color", this.color);
 	}
 
-	public void showWord() {
-		document.getBody().appendChild(element);
+	public void showWord(HTMLElement container) {
+		container.appendChild(element);
 	}
 }
