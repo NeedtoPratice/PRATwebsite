@@ -25,7 +25,7 @@ abstract public class Word {
 	}
 
 	public Word(String text, int fontSize) {
-		this(text, fontSize, Math.random() * 100 - 50, Math.random() * 100 - 50);
+		this(text, fontSize, Math.random() * 90 - 45, Math.random() * 90 - 45);
 	}
 
 	public Word(String text, int fontSize, double x, double y) {
@@ -68,7 +68,7 @@ abstract public class Word {
 		this.updateElement();
 	}
 
-	public void setPostion(double x, double y) {
+	public void setPosition(double x, double y) {
 		this.x = x;
 		this.y = y;
 		this.updateElement();
@@ -105,7 +105,7 @@ abstract public class Word {
 	public double getY() {
 		return y;
 	}
-	// VISIBALILLY
+	// VISIBALITY
 
 	public void showWord(HTMLElement container) {
 		container.appendChild(element);
