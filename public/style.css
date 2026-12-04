@@ -28,4 +28,5 @@ p {
 	left: 0;
 	top: 0;
 	translate: -50% -50%;
+	transition: all 0.5s ease;
 }
