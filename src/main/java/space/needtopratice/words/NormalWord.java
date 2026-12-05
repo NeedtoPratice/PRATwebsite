@@ -19,7 +19,7 @@ public class NormalWord extends Word {
 	}
 
 	public NormalWord(String text, int fontSize, double x, double y) {
-		super(text, fontSize, x, y, 0);
+		super(text, fontSize, x, y);
 	}
 
 	public NormalWord(String text, int fontSize, double x, double y, int rotation) {

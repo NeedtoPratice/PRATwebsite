@@ -37,7 +37,7 @@ public class DisappearWord extends Word {
 	}
 
 	public DisappearWord(String text, int fontSize, double x, double y) {
-		super(text, fontSize, x, y, 0);
+		super(text, fontSize, x, y);
 	}
 
 	public DisappearWord(String text, int fontSize, double x, double y, int rotation) {
