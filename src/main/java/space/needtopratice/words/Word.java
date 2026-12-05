@@ -21,7 +21,7 @@ abstract public class Word {
 	// CONSTRUCTORS
 
 	public Word(String text) {
-		this(text, 16);
+		this(text, 2);
 	}
 
 	public Word(String text, int fontSize) {
@@ -45,7 +45,7 @@ abstract public class Word {
 
 	private void updateElement() {
 		element.setTextContent(this.text);
-		element.getStyle().setProperty("font-size", this.fontSize + "px");
+		element.getStyle().setProperty("font-size", this.fontSize + "vmin");
 		element.getStyle().setProperty("color", color);
 		element.getStyle().setProperty("left", x + "vw");
 		element.getStyle().setProperty("top", y + "vh");

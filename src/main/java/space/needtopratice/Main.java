@@ -15,7 +15,7 @@ public class Main {
 		body.appendChild(centerContainer);
 		centerContainer.setId("centerContainer");
 
-		NormalWord welcome = new NormalWord("Welcome", 128, 0.0, 0.0);
+		NormalWord welcome = new NormalWord("Welcome", 16, 0.0, 0.0);
 		welcome.showWord(centerContainer);
 
 		DisappearWord donotclick = new DisappearWord("DO NOT CLICK ME PLEASE");
