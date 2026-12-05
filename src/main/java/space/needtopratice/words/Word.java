@@ -53,6 +53,7 @@ abstract public class Word {
 	// INTERNAL METHODS
 
 	private void updateElement() {
+		// Do not nest Word elements: setTextContent() removes all child nodes.
 		element.setTextContent(text);
 		element.getStyle().setProperty("font-size", fontSize + "vmin");
 		element.getStyle().setProperty("color", color);
