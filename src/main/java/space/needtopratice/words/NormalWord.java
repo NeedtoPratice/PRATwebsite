@@ -10,15 +10,19 @@ public class NormalWord extends Word {
 
 	}
 
-	public NormalWord(String text, int fontSize, double x, double y) {
-		super(text, fontSize, x, y);
+	public NormalWord(String text) {
+		super(text);
 	}
 
 	public NormalWord(String text, int fontSize) {
 		super(text, fontSize);
 	}
 
-	public NormalWord(String text) {
-		super(text);
+	public NormalWord(String text, int fontSize, double x, double y) {
+		super(text, fontSize, x, y, 0);
+	}
+
+	public NormalWord(String text, int fontSize, double x, double y, int rotation) {
+		super(text, fontSize, x, y, rotation);
 	}
 }

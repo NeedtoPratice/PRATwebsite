@@ -13,6 +13,7 @@ abstract public class Word {
 	private final HTMLElement element = document.createElement("span");
 	private double x;
 	private double y;
+	private int rotation = 0;
 
 	protected abstract void onClick();
 
@@ -25,14 +26,19 @@ abstract public class Word {
 	}
 
 	public Word(String text, int fontSize) {
-		this(text, fontSize, Math.random() * 90 - 45, Math.random() * 90 - 45);
+		this(text, fontSize, Math.random() * 90 - 45, Math.random() * 90 - 45, 0);
 	}
 
 	public Word(String text, int fontSize, double x, double y) {
+		this(text, fontSize, x, y, 0);
+	}
+
+	public Word(String text, int fontSize, double x, double y, int rotation) {
 		this.text = text;
 		this.fontSize = fontSize;
 		this.x = x;
 		this.y = y;
+		this.rotation = rotation;
 		this.updateElement();
 
 		element.addEventListener("click", event -> onClick());
@@ -44,11 +50,12 @@ abstract public class Word {
 	// INTERNAL METHODS
 
 	private void updateElement() {
-		element.setTextContent(this.text);
-		element.getStyle().setProperty("font-size", this.fontSize + "vmin");
+		element.setTextContent(text);
+		element.getStyle().setProperty("font-size", fontSize + "vmin");
 		element.getStyle().setProperty("color", color);
 		element.getStyle().setProperty("left", x + "vw");
 		element.getStyle().setProperty("top", y + "vh");
+		element.getStyle().setProperty("rotate", rotation + "deg");
 	}
 
 	// SETTERS
@@ -84,6 +91,11 @@ abstract public class Word {
 		this.updateElement();
 	}
 
+	public void setRotation(int rotation) {
+		this.rotation = rotation;
+		this.updateElement();
+	}
+
 	// GETTERS
 
 	public String getText() {
@@ -105,6 +117,11 @@ abstract public class Word {
 	public double getY() {
 		return y;
 	}
+
+	public int getRotation() {
+		return rotation;
+	}
+
 	// VISIBALITY
 
 	public void showWord(HTMLElement container) {
