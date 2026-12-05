@@ -47,7 +47,7 @@ public class Main {
 		Thread.sleep(1000);
 
 		DisappearWord donotclick = new DisappearWord("DO NOT CLICK ME PLEASE");
-		donotclick.setDisappearText("NOOOOOOOOOOOOOOO");
+		donotclick.setDisappearText("NOOOOOOOOO");
 		donotclick.showWord(centerContainer);
 	}
 }
