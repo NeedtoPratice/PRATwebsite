@@ -6,6 +6,10 @@ public class DisappearWord extends Word {
 	private String disappeartext;
 	private int clickcount = 0;
 
+	{
+		setCursor("pointer");
+	}
+
 	protected void onClick() {
 		clickcount++;
 		if (disappeartext != null) {
