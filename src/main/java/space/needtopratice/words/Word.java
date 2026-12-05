@@ -1,6 +1,7 @@
 package space.needtopratice.words;
 
 import org.teavm.jso.dom.html.HTMLElement;
+
 import org.teavm.jso.dom.html.HTMLDocument;
 
 abstract public class Word {
@@ -14,6 +15,7 @@ abstract public class Word {
 	private double x;
 	private double y;
 	private int rotation = 0;
+	private String cursor = "default";
 
 	protected abstract void onClick();
 
@@ -56,6 +58,7 @@ abstract public class Word {
 		element.getStyle().setProperty("left", x + "vw");
 		element.getStyle().setProperty("top", y + "vh");
 		element.getStyle().setProperty("rotate", rotation + "deg");
+		element.getStyle().setProperty("cursor", cursor);
 	}
 
 	// SETTERS
@@ -93,6 +96,11 @@ abstract public class Word {
 
 	public void setRotation(int rotation) {
 		this.rotation = rotation;
+		this.updateElement();
+	}
+
+	public void setCursor(String cursor) {
+		this.cursor = cursor;
 		this.updateElement();
 	}
 
