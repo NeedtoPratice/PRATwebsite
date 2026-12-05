@@ -31,11 +31,11 @@ public class Main {
 			int index = i;
 
 			if (index == 0)
-				subwelcomewords[index] = new NormalWord(subwelcome[index], 10, prex - 20, prey + 20);
+				subwelcomewords[index] = new NormalWord(subwelcome[index], 10, prex - 30, prey + 20);
 			else if (index == subwelcomewords.length - 1)
-				subwelcomewords[index] = new NormalWord(subwelcome[index], 16, prex - 20, prey + 20);
+				subwelcomewords[index] = new NormalWord(subwelcome[index], 16, prex - 30, prey + 20);
 			else {
-				subwelcomewords[index] = new NormalWord(subwelcome[index], 10, prex + 15, prey);
+				subwelcomewords[index] = new NormalWord(subwelcome[index], 10, prex + 20, prey);
 			}
 
 			Thread.sleep(200);
