@@ -18,7 +18,7 @@ public class DisappearWord extends Word {
 				Window.setTimeout(() -> super.hideWord(), 2943);
 			}
 			setFontSize(this.getFontSize() + 10);
-			setRotation(this.getRotation() + 480);
+			setRotation(this.getRotation() + 380);
 		} else {
 			super.hideWord();
 		}
