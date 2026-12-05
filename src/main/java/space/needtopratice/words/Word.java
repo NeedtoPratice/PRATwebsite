@@ -28,12 +28,11 @@ abstract public class Word {
 	}
 
 	public Word(String text, int fontSize) {
-		this(text, fontSize, Math.random() * 90 - 45, Math.random() * 90 - 45, 0);
+		this(text, fontSize, Math.random() * 90 - 45, Math.random() * 90 - 45);
 	}
 
 	public Word(String text, int fontSize, double x, double y) {
-		int rotation = (int) (Math.random() * 20) - 10;
-		this(text, fontSize, x, y, rotation);
+		this(text, fontSize, x, y, (int) (Math.random() * 20) - 10);
 	}
 
 	public Word(String text, int fontSize, double x, double y, int rotation) {
