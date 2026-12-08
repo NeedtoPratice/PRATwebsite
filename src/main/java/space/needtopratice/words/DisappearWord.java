@@ -15,12 +15,12 @@ public class DisappearWord extends Word {
 		if (disappeartext != null) {
 			if (clickcount == 1) {
 				setText(disappeartext);
-				Window.setTimeout(() -> super.hideWord(), 2943);
+				Window.setTimeout(() -> super.unmount(), 2943);
 			}
 			setFontSize(this.getFontSize() + 10);
 			setRotation(this.getRotation() + 380);
 		} else {
-			super.hideWord();
+			super.unmount();
 		}
 	}
 

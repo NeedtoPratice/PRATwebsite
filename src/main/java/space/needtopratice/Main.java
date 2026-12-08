@@ -17,7 +17,7 @@ public class Main {
 		centerContainer.setId("centerContainer");
 
 		NormalWord welcome = new NormalWord("Welcome", 16, 0.0, -15.0);
-		welcome.showWord(centerContainer);
+		welcome.mount(centerContainer);
 
 		NormalWord previous = welcome;
 
@@ -39,7 +39,7 @@ public class Main {
 			}
 
 			Thread.sleep(200);
-			subwelcomewords[index].showWord(centerContainer);
+			subwelcomewords[index].mount(centerContainer);
 			previous = subwelcomewords[index];
 
 		}
@@ -48,6 +48,6 @@ public class Main {
 
 		DisappearWord donotclick = new DisappearWord("DO NOT CLICK ME PLEASE");
 		donotclick.setDisappearText("NOOOOOOOOO");
-		donotclick.showWord(centerContainer);
+		donotclick.mount(centerContainer);
 	}
 }

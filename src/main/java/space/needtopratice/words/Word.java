@@ -11,7 +11,7 @@ abstract public class Word {
 	private int fontSize;
 	private String color = "hsl(" + (int) (Math.random() * 360) + ", 75%, 65%)";
 	private static final HTMLDocument document = HTMLDocument.current();
-	private final HTMLElement element = document.createElement("span");
+	private HTMLElement element = null;
 	private double x;
 	private double y;
 	private int rotation = 0;
@@ -41,17 +41,13 @@ abstract public class Word {
 		this.x = x;
 		this.y = y;
 		this.rotation = rotation;
-		this.updateElement();
-
-		element.addEventListener("click", event -> onClick());
-
-		element.addEventListener("mouseenter", event -> onHover(true));
-		element.addEventListener("mouseleave", event -> onHover(false));
 	}
 
 	// INTERNAL METHODS
 
 	private void updateElement() {
+		if (element == null)
+			return;
 		// Do not nest Word elements: setTextContent() removes all child nodes.
 		element.setTextContent(text);
 		element.getStyle().setProperty("font-size", fontSize + "vmin");
@@ -131,13 +127,27 @@ abstract public class Word {
 		return rotation;
 	}
 
-	// VISIBALITY
+	// MOUNT
 
-	public void showWord(HTMLElement container) {
+	public void mount(HTMLElement container) {
+		if (element != null)
+			return;
+		element = document.createElement("span");
+
+		element.addEventListener("click", event -> onClick());
+
+		element.addEventListener("mouseenter", event -> onHover(true));
+		element.addEventListener("mouseleave", event -> onHover(false));
+
+		updateElement();
+
 		container.appendChild(element);
 	}
 
-	public void hideWord() {
+	public void unmount() {
+		if (element == null)
+			return;
 		element.delete();
+		element = null;
 	}
 }
