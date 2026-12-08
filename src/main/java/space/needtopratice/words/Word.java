@@ -44,7 +44,7 @@ abstract public class Word {
 	// INTERNAL METHODS
 
 	private void updateElement() {
-		if (element == null)
+		if (!isMounted())
 			return;
 		// Do not nest Word elements: setTextContent() removes all child nodes.
 		element.setTextContent(text);
@@ -130,11 +130,15 @@ abstract public class Word {
 		return rotation;
 	}
 
+	public boolean isMounted() {
+		return element != null;
+	}
 	// MOUNT
 
 	public void mount(HTMLElement container) {
-		if (element != null)
+		if (isMounted())
 			return;
+
 		element = document.createElement("span");
 
 		element.addEventListener("click", event -> onClick());
@@ -148,7 +152,7 @@ abstract public class Word {
 	}
 
 	public void unmount() {
-		if (element == null)
+		if (!isMounted())
 			return;
 		element.delete();
 		element = null;
