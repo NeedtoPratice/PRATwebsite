@@ -12,8 +12,7 @@ abstract public class Word {
 	private String color = "hsl(" + (int) (Math.random() * 360) + ", 75%, 65%)";
 	private static final HTMLDocument document = HTMLDocument.current();
 	private HTMLElement element = null;
-	private double x;
-	private double y;
+	private Position pos;
 	private int rotation = 0;
 	private String cursor = "default";
 
@@ -38,8 +37,7 @@ abstract public class Word {
 	public Word(String text, int fontSize, double x, double y, int rotation) {
 		this.text = text;
 		this.fontSize = fontSize;
-		this.x = x;
-		this.y = y;
+		pos = new Position(x, y);
 		this.rotation = rotation;
 	}
 
@@ -52,8 +50,8 @@ abstract public class Word {
 		element.setTextContent(text);
 		element.getStyle().setProperty("font-size", fontSize + "vmin");
 		element.getStyle().setProperty("color", color);
-		element.getStyle().setProperty("left", x + "vw");
-		element.getStyle().setProperty("top", y + "vh");
+		element.getStyle().setProperty("left", pos.x() + "vw");
+		element.getStyle().setProperty("top", pos.y() + "vh");
 		element.getStyle().setProperty("rotate", rotation + "deg");
 		element.getStyle().setProperty("cursor", cursor);
 	}
@@ -75,20 +73,21 @@ abstract public class Word {
 		this.updateElement();
 	}
 
-	public void setPosition(double x, double y) {
-		this.x = x;
-		this.y = y;
+	public void setPosition(Position pos) {
+		this.pos = pos;
 		this.updateElement();
+	}
+
+	public void setPosition(double x, double y) {
+		this.setPosition(new Position(x, y));
 	}
 
 	public void setX(double x) {
-		this.x = x;
-		this.updateElement();
+		this.setPosition(x, pos.y());
 	}
 
 	public void setY(double y) {
-		this.y = y;
-		this.updateElement();
+		this.setPosition(pos.x(), y);
 	}
 
 	public void setRotation(int rotation) {
@@ -115,12 +114,16 @@ abstract public class Word {
 		return color;
 	}
 
+	public Position getPosition() {
+		return pos;
+	}
+
 	public double getX() {
-		return x;
+		return pos.x();
 	}
 
 	public double getY() {
-		return y;
+		return pos.y();
 	}
 
 	public int getRotation() {
