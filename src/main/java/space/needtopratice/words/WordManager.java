@@ -1,7 +1,11 @@
 package space.needtopratice.words;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+
+import org.teavm.jso.dom.html.HTMLElement;
 
 public class WordManager {
 
@@ -9,9 +13,34 @@ public class WordManager {
 	};
 
 	private static final Map<String, Word> wordmap = new HashMap<>();
+	private static final Set<WordLink> linkset = new HashSet<>();
+
+	private static HTMLElement centerContainer;
+
+	public static void init(HTMLElement container) {
+		centerContainer = container;
+	}
+
+	public static void mount(Word word) {
+		word.mount(centerContainer);
+	}
 
 	public static void register(String id, Word word) {
 		wordmap.put(id, word);
+	}
+
+	public static void register(WordLink link) {
+		linkset.add(link);
+	}
+
+	public static Set<Word> findDownStream(Word word) {
+		Set<Word> alldownstream = new HashSet<>();
+
+		for (WordLink link : linkset) {
+			alldownstream.addAll(link.getDownStream(word));
+		}
+
+		return alldownstream;
 	}
 
 	public static Word find(String id) {

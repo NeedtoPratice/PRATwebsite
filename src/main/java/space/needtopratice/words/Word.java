@@ -39,6 +39,7 @@ abstract public class Word {
 		this.fontSize = fontSize;
 		pos = new Position(x, y);
 		this.rotation = rotation;
+		WordManager.register(text, this);
 	}
 
 	// INTERNAL METHODS

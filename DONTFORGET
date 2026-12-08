@@ -19,15 +19,12 @@ Upstream describes the requirements, and downstream describes what is produced.
 
 Java handles logic. CSS handles visual presentation.
 
-There should be a `WordManager` that maintains a `HashMap` of all registered `Word` instances, using unique IDs as keys and instance references as values.
-The map should provide instance registration and lookup.
+WordManager maintains a HashMap of all registered Word instances, using unique IDs as keys and instance references as values.
 Subsets of words, such as mounted words, should be obtained by checking the properties of registered instances rather than maintaining separate collections.
 
-WordManager also provides findSpare() to find an available position for an element before mounting it.
-
-A `Word` instance may exist without an element.
+A Word instance may exist without an element.
 If it holds an element, that element must be mounted in the DOM tree.
-Changes to a `Word` instance's properties should be reflected in its element, if present.
+Changes to a Word instance's properties should be reflected in its element, if present.
 
 For now, all mounted words are visually visible.
 
