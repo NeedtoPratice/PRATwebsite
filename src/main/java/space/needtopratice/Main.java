@@ -17,8 +17,22 @@ public class Main {
 		centerContainer.setId("centerContainer");
 		WordManager.init(centerContainer);
 
-		TransformWord welcome = new TransformWord("Welcome", 16, 0.0, -15.0);
+		TransformWord welcome = new TransformWord("Welcome", 12, 0.0, -15.0);
+		welcome.setTrigger(Trigger.MOUSEENTER);
 		welcome.mount(centerContainer);
+
+		BoringWord well = new BoringWord("WELL,");
+		well.setFontSize(12);
+		well.setPosition(-12, -15);
+		BoringWord come = new BoringWord("KOME");
+		come.setFontSize(12);
+		come.setPosition(12, -15);
+
+		WordLink wellcome = new WordLink();
+
+		wellcome.addUpStream(welcome);
+		wellcome.addDownStream(well);
+		wellcome.addDownStream(come);
 
 		TransformWord previous = welcome;
 
@@ -32,11 +46,11 @@ public class Main {
 
 			int index = i;
 			if (index == 0)
-				current = new TransformWord(subwelcome[index], 10, prex - 30, prey + 20);
+				current = new TransformWord(subwelcome[index], 8, prex - 24, prey + 15);
 			else if (index == subwelcome.length - 1)
-				current = new TransformWord(subwelcome[index], 16, prex - 30, prey + 20);
+				current = new TransformWord(subwelcome[index], 8, prex - 24, prey + 15);
 			else {
-				current = new TransformWord(subwelcome[index], 10, prex + 20, prey);
+				current = new TransformWord(subwelcome[index], 6, prex + 16, prey);
 			}
 
 			Thread.sleep(200);
@@ -47,7 +61,14 @@ public class Main {
 
 		}
 
-		TransformWord prat = new TransformWord("NeedtoPratice");
+		URLWord twitter1 = new URLWord("One of the worst social platforms");
+		twitter1.setURL("https://x.com/pratice_tokuren");
+		URLWord twitter2 = new URLWord("Fuck you, Elon Musk");
+		twitter2.setURL("https://x.com/needtopratice");
+		URLWord reddit = new URLWord("\"Heart of the Internet\"");
+		reddit.setURL("https://www.reddit.com/user/NeedtoPratice/");
+
+		SummonWord prat = new SummonWord("NeedtoPratice");
 		prat.setPosition(WordManager.find("???").getPosition());
 		prat.setFontSize(10);
 
@@ -55,6 +76,12 @@ public class Main {
 
 		name.addUpStream(WordManager.find("???"));
 		name.addDownStream(prat);
+
+		WordLink web = new WordLink();
+		web.addUpStream(prat);
+		web.addDownStream(twitter1);
+		web.addDownStream(twitter2);
+		web.addDownStream(reddit);
 
 		Thread.sleep(1000);
 
