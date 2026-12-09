@@ -1,17 +1,13 @@
 package space.needtopratice.words;
 
 public class TransformWord extends Word {
-	protected void onClick() {
+	protected void onTrigger() {
 		Action.mountAllDownStream(this);
 		this.unmount();
 	}
 
 	{
 		setCursor("pointer");
-	}
-
-	protected void onHover(boolean hovering) {
-
 	}
 
 	public TransformWord(String text) {
