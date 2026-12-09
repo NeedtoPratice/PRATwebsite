@@ -1,2 +1,9 @@
 /docs/
 /design/
+# Maven build output
+/target/
+
+# Eclipse JDT LS
+/.classpath
+/.project
+/.settings/

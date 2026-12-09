@@ -1,0 +1,32 @@
+FOCUS ON REPRODUCING THE BEHAVIOR OF THE OLD WEBSITE
+INSTEAD OF REWRITING EVERYTHING OVER AND OVER AGAIN!
+
+
+Word contains a few properties and actions.
+Most of them can be modified after instantiation.
+
+Subclasses of Word are presets.
+
+Actions should not be defined in subclasses of Word.
+They should be separated.
+
+Conditions and actions should be separated.
+
+Relationships between words should be independent of the words themselves.
+
+A WordLink contains upstream and downstream words.
+Upstream describes the requirements, and downstream describes what is produced.
+
+Java handles logic. CSS handles visual presentation.
+
+WordManager maintains a HashMap of all registered Word instances, using unique IDs as keys and instance references as values.
+Subsets of words, such as mounted words, should be obtained by checking the properties of registered instances rather than maintaining separate collections.
+
+A Word instance may exist without an element.
+If it holds an element, that element must be mounted in the DOM tree.
+Changes to a Word instance's properties should be reflected in its element, if present.
+
+For now, all mounted words are visually visible.
+
+There should also be something that registers all WordLinks.
+Not sure if I should make a separate WordLinkManager.
