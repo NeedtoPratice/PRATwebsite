@@ -1,6 +1,6 @@
 package space.needtopratice.words;
 
-public class SummonWord extends Word {
+public class TransformWord extends Word {
 	protected void onClick() {
 		Action.mountAllDownStream(this);
 		this.unmount();
@@ -14,19 +14,19 @@ public class SummonWord extends Word {
 
 	}
 
-	public SummonWord(String text) {
+	public TransformWord(String text) {
 		super(text);
 	}
 
-	public SummonWord(String text, int fontSize) {
+	public TransformWord(String text, int fontSize) {
 		super(text, fontSize);
 	}
 
-	public SummonWord(String text, int fontSize, double x, double y) {
+	public TransformWord(String text, int fontSize, double x, double y) {
 		super(text, fontSize, x, y);
 	}
 
-	public SummonWord(String text, int fontSize, double x, double y, int rotation) {
+	public TransformWord(String text, int fontSize, double x, double y, int rotation) {
 		super(text, fontSize, x, y, rotation);
 	}
 }
