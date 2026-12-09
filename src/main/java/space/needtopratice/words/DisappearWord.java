@@ -4,16 +4,16 @@ import org.teavm.jso.browser.Window;
 
 public class DisappearWord extends Word {
 	private String disappeartext;
-	private int clickcount = 0;
+	private int triggercount = 0;
 
 	{
 		setCursor("pointer");
 	}
 
-	protected void onClick() {
-		clickcount++;
+	protected void onTrigger() {
+		triggercount++;
 		if (disappeartext != null) {
-			if (clickcount == 1) {
+			if (triggercount == 1) {
 				setText(disappeartext);
 				Window.setTimeout(() -> super.unmount(), 2943);
 			}
@@ -22,10 +22,6 @@ public class DisappearWord extends Word {
 		} else {
 			super.unmount();
 		}
-	}
-
-	protected void onHover(boolean hovering) {
-
 	}
 
 	public DisappearWord(String text) {

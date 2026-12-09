@@ -15,10 +15,9 @@ abstract public class Word {
 	private Position pos;
 	private int rotation = 0;
 	private String cursor = "default";
+	private Trigger trigger = Trigger.CLICK;
 
-	protected abstract void onClick();
-
-	protected abstract void onHover(boolean hovering);
+	abstract void onTrigger();
 
 	// CONSTRUCTORS
 
@@ -101,6 +100,10 @@ abstract public class Word {
 		this.updateElement();
 	}
 
+	public void setTrigger(Trigger trigger) {
+		this.trigger = trigger;
+	}
+
 	// GETTERS
 
 	public String getText() {
@@ -142,10 +145,7 @@ abstract public class Word {
 
 		element = document.createElement("span");
 
-		element.addEventListener("click", event -> onClick());
-
-		element.addEventListener("mouseenter", event -> onHover(true));
-		element.addEventListener("mouseleave", event -> onHover(false));
+		element.addEventListener(trigger.getEventName(), event -> onTrigger());
 
 		updateElement();
 
