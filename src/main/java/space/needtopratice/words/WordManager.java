@@ -22,6 +22,8 @@ public class WordManager {
 	}
 
 	public static void mount(Word word) {
+		if (!isFree(word.getPosition()))
+			word.setPosition(findSpare());
 		word.mount(centerContainer);
 	}
 

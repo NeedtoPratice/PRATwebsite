@@ -71,7 +71,7 @@ public class Main {
 
 			Thread.sleep(200);
 
-			current.mount(centerContainer);
+			WordManager.mount(current);
 
 			previous = current;
 
@@ -110,15 +110,12 @@ public class Main {
 		dont.addDownStream(nooooo);
 		dont.addDownStream(killed);
 
-		if (!WordManager.isFree(donotclick.getPosition()))
-			donotclick.setPosition(WordManager.findSpare());
-
-		donotclick.mount(centerContainer);
+		WordManager.mount(donotclick);
 
 		nooooo.setPosition(donotclick.getPosition());
 
-		EnderWord here1 = new EnderWord("Here!", 5);
-		here1.mount(centerContainer);
+		EnderWord here = new EnderWord("Here!", 5);
+		WordManager.mount(here);
 
 		// for (int i = 0; i < 20; i++) {
 		// int index = i;

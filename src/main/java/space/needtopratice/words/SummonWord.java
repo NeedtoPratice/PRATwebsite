@@ -4,7 +4,6 @@ public class SummonWord extends Word {
 
 	protected void onTrigger() {
 		Action.mountAllDownStream(this);
-		this.setCursor("default");
 	}
 
 	{
