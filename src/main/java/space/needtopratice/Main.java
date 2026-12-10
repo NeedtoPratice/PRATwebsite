@@ -17,6 +17,7 @@ public class Main {
 		centerContainer.setId("centerContainer");
 		WordManager.init(centerContainer);
 
+		// Intro
 		TransformWord welcome = new TransformWord("Welcome", 12, 0.0, -15.0);
 		welcome.setTrigger(Trigger.MOUSEENTER);
 		welcome.mount(centerContainer);
@@ -97,6 +98,7 @@ public class Main {
 		web.addDownStream(reddit);
 		web.addDownStream(github);
 
+		// After Intro
 		Thread.sleep(1000);
 
 		TransformWord donotclick = new TransformWord("DO NOT CLICK ME PLEASE");
@@ -114,13 +116,16 @@ public class Main {
 		donotclick.mount(centerContainer);
 
 		nooooo.setPosition(donotclick.getPosition());
+
+		EnderWord here1 = new EnderWord("Here!", 5);
+		here1.mount(centerContainer);
+
 		// for (int i = 0; i < 20; i++) {
 		// int index = i;
 		//
 		// Position pos = WordManager.findSpare();
 		//
 		// NormalWord test = new NormalWord("TEST" + index);
-		// WordManager.register("test" + i, test);
 		//
 		// test.setPosition(pos);
 		// test.mount(centerContainer);
