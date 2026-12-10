@@ -99,15 +99,21 @@ public class Main {
 
 		Thread.sleep(1000);
 
-		DisappearWord donotclick = new DisappearWord("DO NOT CLICK ME PLEASE");
-		donotclick.setDisappearText("NOOOOOOOOO");
-		WordManager.register("DONTCLICK", donotclick);
+		TransformWord donotclick = new TransformWord("DO NOT CLICK ME PLEASE");
+		ScreamingWord nooooo = new ScreamingWord("NOOOOOOO", donotclick.getFontSize() + 8);
+		DisappearingWord killed = new DisappearingWord("u just killed an innocent word");
+
+		WordLink dont = new WordLink();
+		dont.addUpStream(donotclick);
+		dont.addDownStream(nooooo);
+		dont.addDownStream(killed);
 
 		if (!WordManager.isFree(donotclick.getPosition()))
 			donotclick.setPosition(WordManager.findSpare());
 
 		donotclick.mount(centerContainer);
 
+		nooooo.setPosition(donotclick.getPosition());
 		// for (int i = 0; i < 20; i++) {
 		// int index = i;
 		//
