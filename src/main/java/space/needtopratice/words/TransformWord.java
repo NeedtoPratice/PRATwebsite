@@ -2,8 +2,8 @@ package space.needtopratice.words;
 
 public class TransformWord extends Word {
 	protected void onTrigger() {
-		Action.mountAllDownStream(this);
 		this.unmount();
+		Action.mountAllDownStream(this);
 	}
 
 	{
