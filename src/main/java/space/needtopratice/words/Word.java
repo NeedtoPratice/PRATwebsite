@@ -13,7 +13,7 @@ abstract public class Word {
 	private static final HTMLDocument document = HTMLDocument.current();
 	private HTMLElement element = null;
 	private Position pos;
-	private int rotation = 0;
+	private int rotation;
 	private String cursor = "default";
 	private Trigger trigger = Trigger.CLICK;
 
@@ -68,9 +68,17 @@ abstract public class Word {
 		this.updateElement();
 	}
 
+	public void setColor() {
+		this.setColor("hsl(" + (int) (Math.random() * 360) + ", 75%, 65%)");
+	}
+
 	public void setColor(String color) {
 		this.color = color;
 		this.updateElement();
+	}
+
+	public void setPosition() {
+		this.setPosition(Math.random() * 90 - 45, Math.random() * 90 - 45);
 	}
 
 	public void setPosition(Position pos) {
@@ -88,6 +96,10 @@ abstract public class Word {
 
 	public void setY(double y) {
 		this.setPosition(pos.x(), y);
+	}
+
+	public void setRotation() {
+		this.setRotation((int) (Math.random() * 20) - 10);
 	}
 
 	public void setRotation(int rotation) {
