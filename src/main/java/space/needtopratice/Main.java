@@ -21,12 +21,8 @@ public class Main {
 		welcome.setTrigger(Trigger.MOUSEENTER);
 		welcome.mount(centerContainer);
 
-		BoringWord well = new BoringWord("WELL,");
-		well.setFontSize(12);
-		well.setPosition(-12, -15);
-		BoringWord come = new BoringWord("KOME");
-		come.setFontSize(12);
-		come.setPosition(12, -15);
+		BoringWord well = new BoringWord("WELL,", 12, -12, -15);
+		BoringWord come = new BoringWord("KOME", 12, 12, -15);
 
 		WordLink wellcome = new WordLink();
 
@@ -34,24 +30,43 @@ public class Main {
 		wellcome.addDownStream(well);
 		wellcome.addDownStream(come);
 
-		TransformWord previous = welcome;
+		Word previous = welcome;
 
 		String[] subwelcome = { "to", "the", "website", "of", "???" };
 
-		for (int i = 0; i < subwelcome.length; i++) {
-			TransformWord current;
+		URLWord to = new URLWord(subwelcome[0], 6);
+		to.setURL("https://en.wikipedia.org/wiki/TO");
 
+		URLWord the = new URLWord(subwelcome[1], 6);
+		the.setURL("https://dictionary.cambridge.org/dictionary/english/the");
+
+		URLWord website = new URLWord(subwelcome[2], 6);
+		website.setURL("https://needtopratice.space");
+
+		BoringWord of = new BoringWord(subwelcome[3], 6);
+
+		TransformWord question = new TransformWord("???", 8);
+
+		SummonWord prat = new SummonWord("NeedtoPratice");
+		prat.setFontSize(10);
+
+		Word[] subwelcomewords = { to, the, website, of, question };
+
+		for (int i = 0; i < subwelcome.length; i++) {
 			double prex = previous.getX();
 			double prey = previous.getY();
 
 			int index = i;
+
+			Word current = subwelcomewords[index];
+
 			if (index == 0)
-				current = new TransformWord(subwelcome[index], 8, prex - 24, prey + 15);
-			else if (index == subwelcome.length - 1)
-				current = new TransformWord(subwelcome[index], 8, prex - 24, prey + 15);
-			else {
-				current = new TransformWord(subwelcome[index], 6, prex + 16, prey);
-			}
+				current.setPosition(prex - 24, prey + 15);
+			else if (index == subwelcome.length - 1) {
+				current.setPosition(prex - 24, prey + 15);
+				prat.setPosition(current.getPosition());
+			} else
+				current.setPosition(prex + 16, prey);
 
 			Thread.sleep(200);
 
@@ -67,10 +82,8 @@ public class Main {
 		twitter2.setURL("https://x.com/needtopratice");
 		URLWord reddit = new URLWord("\"Heart of the Internet\"");
 		reddit.setURL("https://www.reddit.com/user/NeedtoPratice/");
-
-		SummonWord prat = new SummonWord("NeedtoPratice");
-		prat.setPosition(WordManager.find("???").getPosition());
-		prat.setFontSize(10);
+		URLWord github = new URLWord("Gayhub");
+		github.setURL("https://www.github.com/NeedtoPratice");
 
 		WordLink name = new WordLink();
 
@@ -82,18 +95,25 @@ public class Main {
 		web.addDownStream(twitter1);
 		web.addDownStream(twitter2);
 		web.addDownStream(reddit);
+		web.addDownStream(github);
 
 		Thread.sleep(1000);
 
-		DisappearWord donotclick = new DisappearWord("DO NOT CLICK ME PLEASE");
-		donotclick.setDisappearText("NOOOOOOOOO");
-		WordManager.register("DONTCLICK", donotclick);
+		TransformWord donotclick = new TransformWord("DO NOT CLICK ME PLEASE");
+		ScreamingWord nooooo = new ScreamingWord("NOOOOOOO", donotclick.getFontSize() + 8);
+		DisappearingWord killed = new DisappearingWord("u just killed an innocent word");
+
+		WordLink dont = new WordLink();
+		dont.addUpStream(donotclick);
+		dont.addDownStream(nooooo);
+		dont.addDownStream(killed);
 
 		if (!WordManager.isFree(donotclick.getPosition()))
 			donotclick.setPosition(WordManager.findSpare());
 
 		donotclick.mount(centerContainer);
 
+		nooooo.setPosition(donotclick.getPosition());
 		// for (int i = 0; i < 20; i++) {
 		// int index = i;
 		//
