@@ -115,6 +115,7 @@ public class Main {
 		nooooo.setPosition(donotclick.getPosition());
 
 		EnderWord here = new EnderWord("Here!", 5);
+		here.setTrigger(Trigger.MOUSEENTER);
 		WordManager.mount(here);
 
 		// for (int i = 0; i < 20; i++) {
