@@ -52,7 +52,6 @@ public class Main {
 		prat.setFontSize(10);
 
 		Word[] subwelcomewords = { to, the, website, of, question };
-
 		for (int i = 0; i < subwelcome.length; i++) {
 			double prex = previous.getX();
 			double prey = previous.getY();
@@ -118,15 +117,13 @@ public class Main {
 		here.setTrigger(Trigger.MOUSEENTER);
 		WordManager.mount(here);
 
-		// for (int i = 0; i < 20; i++) {
+		// for (int i = 0; i < 2000; i++) {
 		// int index = i;
 		//
-		// Position pos = WordManager.findSpare();
+		// EnderWord test = new EnderWord("TEST" + index);
+		// test.setTrigger(Trigger.MOUSEENTER);
 		//
-		// NormalWord test = new NormalWord("TEST" + index);
-		//
-		// test.setPosition(pos);
-		// test.mount(centerContainer);
+		// WordManager.mount(test);
 		// }
 	}
 }
